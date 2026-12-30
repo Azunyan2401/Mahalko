@@ -168,7 +168,7 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
 
   .book {
     width: min(94vw, 760px);
-    height: min(62dvh, 470px);
+    height: min(68dvh, 520px);
     min-height: 320px;
   }
 
@@ -183,6 +183,18 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
     scrollbar-width: thin;
     user-select: text;
     -webkit-user-select: text;
+    transform: none !important;
+    transform-origin: center;
+  }
+
+  .book-page.active {
+    transform: none !important;
+  }
+
+  .book-page.turning-next,
+  .book-page.turning-prev {
+    animation: none !important;
+    transform: none !important;
   }
 
   .book-page p {
@@ -239,8 +251,8 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
   }
 
   .book {
-    height: 50dvh;
-    min-height: 280px;
+    height: 58dvh;
+    min-height: 300px;
   }
 
   .book-page {
