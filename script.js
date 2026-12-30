@@ -112,27 +112,6 @@ function setOpen(open){
   if(!open){flowers=[];sparks=[];rockets=[]}
   startScene(!open);
 }
-const openButton=document.querySelector('#open');
-openButton.addEventListener('click',()=>{
-  if(openButton.disabled)return;
-  if(!musicChosen)setMusicEnabled(true);
-  openButton.disabled=true;
-  openButton.setAttribute('aria-busy','true');
-  openButton.textContent='Watch the lilies bloom...';
-  document.body.classList.add('opening');
-
-  const bloomDelay=calm.matches?150:1550;
-  const pageDelay=6000;
-  bloomBurstTimer=setTimeout(()=>{
-    lilyBurst(c.width*.5,c.height*.17+32);
-  },bloomDelay);
-  openTimer=setTimeout(()=>{
-    document.body.classList.add('cover-transition');
-  },pageDelay);
-  setTimeout(()=>{
-    window.location.assign('./bouquet.html');
-  },pageDelay+900);
-});
 document.querySelector('#close').addEventListener('click',()=>setOpen(false));
 const bookPages=[...document.querySelectorAll('.book-page')];
 const previousPageButton=document.querySelector('#previous-page');
