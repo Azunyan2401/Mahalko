@@ -115,16 +115,24 @@ function setOpen(open){
     coverOpenButton.disabled=false;
     coverOpenButton.removeAttribute('aria-busy');
     coverOpenButton.textContent='Open card';
+    void coverOpenButton.offsetWidth;
+    document.body.offsetWidth;
     if(location.hash === '#letter')history.replaceState(null,'',location.pathname+location.search);
   }
 }
-document.querySelector('#close').addEventListener('click',()=>setOpen(false));
 const coverOpenButton=document.querySelector('#open');
+document.querySelector('#close').addEventListener('click',()=>{
+  clearTimeout(openTimer);
+  clearTimeout(bloomBurstTimer);
+  setOpen(false);
+});
 coverOpenButton?.addEventListener('click',()=>{
   if(coverOpenButton.disabled)return;
   if(!musicChosen)setMusicEnabled(true);
   coverOpenButton.disabled=true;
   coverOpenButton.textContent='Watch the lilies bloom...';
+  document.body.classList.remove('opening');
+  void document.body.offsetWidth;
   document.body.classList.add('opening');
   bloomBurstTimer=setTimeout(()=>{
     lilyBurst(c.width*.5,c.height*.17+32);
