@@ -114,6 +114,7 @@ function setOpen(open){
   document.querySelector('.ribbon-bow')?.classList.remove('untying');
   document.body.classList.toggle('open',open);
   main.inert=!open;
+  main.hidden=!open;
   clearInterval(timer);
   scrollTo(0,0);
   if(!open){flowers=[];sparks=[];rockets=[]}
