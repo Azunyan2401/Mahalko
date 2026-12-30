@@ -115,7 +115,7 @@ function setOpen(open){
 document.querySelector('#close').addEventListener('click',()=>setOpen(false));
 const coverOpenButton=document.querySelector('#open');
 coverOpenButton?.addEventListener('click',()=>{
-  if(new URLSearchParams(location.search).get('letter')==='1')return;
+  if(location.hash === '#letter')return;
   if(coverOpenButton.disabled)return;
   if(!musicChosen)setMusicEnabled(true);
   coverOpenButton.disabled=true;
@@ -128,9 +128,7 @@ coverOpenButton?.addEventListener('click',()=>{
     document.body.classList.add('cover-transition');
   },6000);
   setTimeout(()=>{
-    if(new URLSearchParams(location.search).get('letter')!=='1'){
-      location.replace('./bouquet.html');
-    }
+    location.replace('./bouquet.html');
   },6900);
 });
 addEventListener('pagehide',()=>{
@@ -174,7 +172,7 @@ addEventListener('keydown',event=>{
   if(event.key==='ArrowRight')showBookPage(currentPage+1,'next');
   if(event.key==='ArrowLeft')showBookPage(currentPage-1,'prev');
 });
-if(new URLSearchParams(location.search).get('letter')==='1'){
+if(location.hash === '#letter'){
   setOpen(true);
 }else{
   startScene();
