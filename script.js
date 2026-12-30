@@ -46,6 +46,11 @@ function draw(now){
   const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):0;
   lastFrame=now;
   x.clearRect(0,0,c.width,c.height);
+  if(document.body.classList.contains('open')&&!document.body.classList.contains('opening')){
+    flowers=[];
+    rockets=[];
+    sparks=[];
+  }
   flowers=flowers.filter(f=>now-f.started<f.duration);
   for(const f of flowers){
     if(!f.flying)continue;
@@ -88,6 +93,7 @@ function effectPoint(frontPage){
 }
 function startScene(immediate=true){
   clearInterval(timer);
+  if(document.body.classList.contains('open'))return;
   if(calm.matches)return;
   if(immediate){
     const frontPage=!document.body.classList.contains('open'),flowerPoint=effectPoint(frontPage),fireworkPoint=effectPoint(frontPage);
