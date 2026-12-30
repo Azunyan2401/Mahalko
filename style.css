@@ -110,6 +110,7 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
 
   canvas {
     width: 100vw;
+    height: 100vh;
     height: 100dvh;
   }
 
@@ -168,6 +169,7 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
 
   .book {
     width: min(94vw, 760px);
+    height: min(68vh, 520px);
     height: min(68dvh, 520px);
     min-height: 320px;
   }
@@ -251,6 +253,7 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
   }
 
   .book {
+    height: 58vh;
     height: 58dvh;
     min-height: 300px;
   }
