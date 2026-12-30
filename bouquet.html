@@ -5,7 +5,25 @@
 <title>A bouquet for you</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
+<style>
+body.bouquet-page{
+  overflow:hidden!important;
+  animation:bouquet-page-slide-down 2s cubic-bezier(.22,1,.36,1) both!important;
+}
+body.bouquet-page.bouquet-page-leave{
+  animation:bouquet-page-slide-up 2s cubic-bezier(.22,1,.36,1) both!important;
+  pointer-events:none!important;
+}
+@keyframes bouquet-page-slide-down{
+  0%{opacity:0;transform:translateY(-100vh)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes bouquet-page-slide-up{
+  0%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(-100vh)}
+}
+</style>
 </head>
 <body class="bouquet-page">
 <main class="bouquet-page-main">
