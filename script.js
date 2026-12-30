@@ -137,6 +137,7 @@ function showBookPage(nextIndex,direction){
   previousPageButton.disabled=true;
   nextPageButton.disabled=true;
   const current=bookPages[currentPage],next=bookPages[nextIndex];
+  next.scrollTop=0;
   current.classList.remove('active');
   current.classList.add(direction==='next'?'turning-next':'turning-prev');
   next.classList.remove('active','turning-next','turning-prev');

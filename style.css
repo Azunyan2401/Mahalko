@@ -158,18 +158,24 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
 
   .book {
     width: min(94vw, 760px);
-    height: min(48dvh, 430px);
-    min-height: 280px;
+    height: min(58dvh, 470px);
+    min-height: 320px;
   }
 
   .book-page {
     gap: 10px;
-    padding: 22px 22px 46px;
+    justify-content: flex-start;
+    padding: 24px 20px 54px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable;
   }
 
   .book-page p {
-    font-size: clamp(.82rem, 3.7vw, 1rem);
-    line-height: 1.48;
+    flex-shrink: 0;
+    font-size: clamp(.92rem, 4vw, 1rem);
+    line-height: 1.55;
   }
 
   .book-controls {
@@ -216,8 +222,8 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
   }
 
   .book {
-    height: 42dvh;
-    min-height: 260px;
+    height: 50dvh;
+    min-height: 280px;
   }
 
   .book-page {
@@ -225,8 +231,8 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
   }
 
   .book-page p {
-    font-size: clamp(.78rem, 3.5vw, .92rem);
-    line-height: 1.38;
+    font-size: clamp(.88rem, 3.8vw, .94rem);
+    line-height: 1.46;
   }
 
   #music-player {
