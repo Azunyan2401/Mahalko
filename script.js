@@ -42,10 +42,52 @@ function lily(f,now){
   x.globalAlpha=alpha;x.fillStyle='#F4C55B';x.shadowBlur=0;x.beginPath();x.arc(0,0,Math.max(2,r*.06),0,Math.PI*2);x.fill();
   x.restore();
 }
+function lilyConstellation(){
+  const minSize=Math.min(c.width,c.height);
+  const formations=[
+    {cx:c.width*.16,cy:c.height*.20,r:minSize*.072,tilt:-.18},
+    {cx:c.width*.84,cy:c.height*.28,r:minSize*.064,tilt:.24},
+    {cx:c.width*.78,cy:c.height*.78,r:minSize*.074,tilt:-.08},
+    {cx:c.width*.20,cy:c.height*.82,r:minSize*.056,tilt:.28}
+  ];
+  for(const flower of formations){
+    x.save();
+    x.translate(flower.cx,flower.cy);
+    x.rotate(flower.tilt);
+    x.lineWidth=1;
+    x.strokeStyle='rgba(210,229,255,.48)';
+    x.fillStyle='rgba(255,248,234,.92)';
+    x.shadowColor='#DCEAFF';
+    x.shadowBlur=7;
+    const tips=[];
+    for(let i=0;i<6;i++){
+      const angle=i*Math.PI/3-Math.PI/2;
+      const outer=i%2===0?flower.r:flower.r*.82;
+      const base=i%2===0?flower.r*.48:flower.r*.40;
+      const tip={x:Math.cos(angle)*outer,y:Math.sin(angle)*outer};
+      tips.push(tip);
+      x.beginPath();
+      x.moveTo(0,0);
+      x.quadraticCurveTo(Math.cos(angle-Math.PI/3)*base,Math.sin(angle-Math.PI/3)*base,tip.x,tip.y);
+      x.quadraticCurveTo(Math.cos(angle+Math.PI/3)*base,Math.sin(angle+Math.PI/3)*base,0,0);
+      x.stroke();
+    }
+    for(const tip of tips){
+      x.beginPath();
+      x.arc(tip.x,tip.y,1.4,0,Math.PI*2);
+      x.fill();
+    }
+    x.beginPath();
+    x.arc(0,0,2,0,Math.PI*2);
+    x.fill();
+    x.restore();
+  }
+}
 function draw(now){
   const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):0;
   lastFrame=now;
   x.clearRect(0,0,c.width,c.height);
+  lilyConstellation();
   flowers=flowers.filter(f=>now-f.started<f.duration);
   for(const f of flowers){
     if(!f.flying)continue;
