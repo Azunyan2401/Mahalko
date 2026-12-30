@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A bouquet for you</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bouquet-page">
+<main class="bouquet-page-main">
+<h1>For you</h1>
+<button type="button" id="open" class="bouquet-button" aria-label="Tap the bouquet to open the card">
+<span class="tap-message">Click/Tap me!</span>
+<span class="bouquet" aria-hidden="true">
+<i class="stem stem-left"></i><i class="stem stem-center"></i><i class="stem stem-right"></i><i class="stem stem-back-left"></i><i class="stem stem-back-right"></i>
+<i class="leaf leaf-left"></i><i class="leaf leaf-right"></i><i class="leaf leaf-low"></i>
+<span class="lily lily-one"><b></b><b></b><b></b><b></b><b></b><b></b></span>
+<span class="lily lily-two"><b></b><b></b><b></b><b></b><b></b><b></b></span>
+<span class="lily lily-three"><b></b><b></b><b></b><b></b><b></b><b></b></span>
+<span class="lily lily-four"><b></b><b></b><b></b><b></b><b></b><b></b></span>
+<span class="lily lily-five"><b></b><b></b><b></b><b></b><b></b><b></b></span>
+<i class="wrap"></i>
+</span>
+</button>
+</main>
+<script>
+document.querySelector('#open').addEventListener('click',()=>{
+  window.location.href='index.html?open=1';
+});
+</script>
+</body>
+</html>

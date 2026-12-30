@@ -219,6 +219,39 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
   45%{transform:translateX(-50%) scale(1.12) rotate(-3deg)}
   100%{transform:translateX(-50%) scale(.72) rotate(8deg);opacity:0}
 }
+
+body.bouquet-page{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:var(--night-sky) fixed;
+}
+.bouquet-page-main{
+  min-height:100vh;
+  min-height:100dvh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+  padding:24px;
+  box-sizing:border-box;
+  pointer-events:auto;
+  height:auto;
+}
+.bouquet-page-main h1{
+  margin:0;
+  font-size:clamp(1.6rem,7vw,3rem);
+}
+.bouquet-page-main .bouquet-button{
+  flex:none;
+  height:320px;
+}
+
 .open #cover{transform:perspective(1400px) rotateY(-105deg);visibility:hidden}
 .opening #cover .ribbon-bow::before{animation:untie-loop-left 950ms cubic-bezier(.22,.72,.24,1) both}
 .opening #cover .ribbon-bow::after{animation:untie-loop-right 950ms cubic-bezier(.22,.72,.24,1) 650ms both}

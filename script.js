@@ -114,16 +114,7 @@ function setOpen(open){
 }
 const openButton=document.querySelector('#open');
 openButton.addEventListener('click',()=>{
-  if(!musicChosen)setMusicEnabled(true);
-  openButton.disabled=true;
-  document.body.classList.add('opening');
-  const burstDelay=calm.matches?150:350;
-  const openDelay=burstDelay+(calm.matches?350:1100);
-  bloomBurstTimer=setTimeout(()=>lilyBurst(c.width*.5,c.height*.17+32),burstDelay);
-  openTimer=setTimeout(()=>{
-    openButton.disabled=false;
-    setOpen(true);
-  },openDelay);
+  window.location.href='bouquet.html';
 });
 document.querySelector('#close').addEventListener('click',()=>setOpen(false));
 const bookPages=[...document.querySelectorAll('.book-page')];
@@ -163,4 +154,8 @@ addEventListener('keydown',event=>{
   if(event.key==='ArrowRight')showBookPage(currentPage+1,'next');
   if(event.key==='ArrowLeft')showBookPage(currentPage-1,'prev');
 });
-startScene();
+if(new URLSearchParams(location.search).get('open')==='1'){
+  setOpen(true);
+}else{
+  startScene();
+}
