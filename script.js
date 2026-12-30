@@ -128,10 +128,14 @@ function setOpen(open){
   }
 }
 const coverOpenButton=document.querySelector('#open');
-document.querySelector('#close').addEventListener('click',()=>{
+document.querySelector('#close')?.addEventListener('click',()=>{
   clearTimeout(openTimer);
   clearTimeout(bloomBurstTimer);
-  setOpen(false);
+  if(location.pathname.endsWith('/letter.html')){
+    location.replace('./index.html');
+  }else{
+    setOpen(false);
+  }
 });
 coverOpenButton?.addEventListener('click',()=>{
   if(coverOpenButton.disabled)return;
@@ -149,7 +153,7 @@ coverOpenButton?.addEventListener('click',()=>{
     lilyBurst(c.width*.5,c.height*.17+32);
   },1550);
   openTimer=setTimeout(()=>{
-    setOpen(true);
+    location.replace('./letter.html');
   },6000);
 });
 addEventListener('pagehide',()=>{
@@ -193,7 +197,7 @@ addEventListener('keydown',event=>{
   if(event.key==='ArrowRight')showBookPage(currentPage+1,'next');
   if(event.key==='ArrowLeft')showBookPage(currentPage-1,'prev');
 });
-if(location.hash === '#letter'){
+if(location.pathname.endsWith('/letter.html')){
   setOpen(true);
 }else{
   startScene();
