@@ -117,7 +117,7 @@ openButton.addEventListener('click',()=>{
   if(!musicChosen)setMusicEnabled(true);
   openButton.disabled=true;
   document.body.classList.add('opening');
-  const burstDelay=calm.matches?500:3150;
+  const burstDelay=calm.matches?150:350;
   const openDelay=burstDelay+lilyBurstDuration+150;
   bloomBurstTimer=setTimeout(()=>lilyBurst(c.width*.5,c.height*.17+32),burstDelay);
   openTimer=setTimeout(()=>{
