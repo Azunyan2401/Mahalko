@@ -119,7 +119,7 @@ openButton.addEventListener('click',()=>{
   document.body.classList.add('opening');
 
   const bloomDelay=calm.matches?150:1550;
-  const pageDelay=calm.matches?650:3450;
+  const pageDelay=calm.matches?5000:5000;
   bloomBurstTimer=setTimeout(()=>{
     lilyBurst(c.width*.5,c.height*.17+32);
   },bloomDelay);
