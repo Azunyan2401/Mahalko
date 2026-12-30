@@ -105,6 +105,7 @@ function setOpen(open){
   clearTimeout(openTimer);
   clearTimeout(bloomBurstTimer);
   document.body.classList.remove('opening');
+  document.querySelector('.ribbon-bow')?.classList.remove('untying');
   document.body.classList.toggle('open',open);
   main.inert=!open;
   clearInterval(timer);
@@ -134,6 +135,10 @@ coverOpenButton?.addEventListener('click',()=>{
   document.body.classList.remove('opening');
   void document.body.offsetWidth;
   document.body.classList.add('opening');
+  const ribbon=document.querySelector('.ribbon-bow');
+  ribbon?.classList.remove('untying');
+  void ribbon?.offsetWidth;
+  ribbon?.classList.add('untying');
   bloomBurstTimer=setTimeout(()=>{
     lilyBurst(c.width*.5,c.height*.17+32);
   },1550);

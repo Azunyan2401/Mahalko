@@ -39,11 +39,11 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 
 
 .open #cover{transform:perspective(1400px) rotateY(-105deg);visibility:hidden}
-.opening #cover .ribbon-bow::before{animation:shoelace-loop-left 2200ms cubic-bezier(.4,.1,.18,1) 180ms both}
-.opening #cover .ribbon-bow::after{animation:shoelace-loop-right 2200ms cubic-bezier(.4,.1,.18,1) 180ms both}
-.opening #cover .tail-left{animation:shoelace-tail-left 2600ms cubic-bezier(.38,.1,.22,1) 650ms both}
-.opening #cover .tail-right{animation:shoelace-tail-right 2600ms cubic-bezier(.38,.1,.22,1) 650ms both}
-.opening #cover .ribbon-bow span{animation:shoelace-knot 2200ms cubic-bezier(.38,.1,.22,1) both}
+.ribbon-bow.untying::before{animation:shoelace-loop-left 2200ms cubic-bezier(.4,.1,.18,1) 180ms both!important}
+.ribbon-bow.untying::after{animation:shoelace-loop-right 2200ms cubic-bezier(.4,.1,.18,1) 180ms both!important}
+.ribbon-bow.untying .tail-left{animation:shoelace-tail-left 2600ms cubic-bezier(.38,.1,.22,1) 650ms both!important}
+.ribbon-bow.untying .tail-right{animation:shoelace-tail-right 2600ms cubic-bezier(.38,.1,.22,1) 650ms both!important}
+.ribbon-bow.untying span{animation:shoelace-knot 2200ms cubic-bezier(.38,.1,.22,1) both!important}
 .open #cover .ribbon-bow{opacity:0;transition:opacity 600ms ease}
 .open #cover .ribbon-bow::before,
 .open #cover .ribbon-bow::after,
