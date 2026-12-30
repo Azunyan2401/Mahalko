@@ -165,40 +165,40 @@ const bookPages=[...document.querySelectorAll('.book-page')];
 const previousPageButton=document.querySelector('#previous-page');
 const nextPageButton=document.querySelector('#next-page');
 const pageStatus=document.querySelector('#page-status');
-let currentPage=0,changingPage=false;
-function showBookPage(nextIndex,direction){
-  if(changingPage||nextIndex<0||nextIndex>=bookPages.length||nextIndex===currentPage)return;
-  changingPage=true;
-  previousPageButton.disabled=true;
-  nextPageButton.disabled=true;
-  const current=bookPages[currentPage],next=bookPages[nextIndex];
-  next.scrollTop=0;
-  current.classList.remove('active');
-  current.classList.add(direction==='next'?'turning-next':'turning-prev');
-  next.classList.remove('active','turning-next','turning-prev');
-  current.setAttribute('aria-hidden','true');
-  setTimeout(()=>{
-    next.classList.add('active');
-    next.setAttribute('aria-hidden','false');
-  },calm.matches?0:420);
-  setTimeout(()=>{
-    current.classList.remove('turning-next','turning-prev');
-    next.classList.add('active');
-    currentPage=nextIndex;
-    changingPage=false;
-    previousPageButton.disabled=currentPage===0;
-    nextPageButton.disabled=currentPage===bookPages.length-1;
-    pageStatus.textContent=`Page ${currentPage+1} of ${bookPages.length}`;
-  },calm.matches?0:850);
-}
-previousPageButton.addEventListener('click',()=>showBookPage(currentPage-1,'prev'));
-nextPageButton.addEventListener('click',()=>showBookPage(currentPage+1,'next'));
-addEventListener('keydown',event=>{
-  if(!document.body.classList.contains('open')||changingPage)return;
-  if(event.key==='ArrowRight')showBookPage(currentPage+1,'next');
-  if(event.key==='ArrowLeft')showBookPage(currentPage-1,'prev');
-});
-if(location.pathname.endsWith('/letter.html')){
+if(bookPages.length){
+  let currentPage=0,changingPage=false;
+  function showBookPage(nextIndex,direction){
+    if(changingPage||nextIndex<0||nextIndex>=bookPages.length||nextIndex===currentPage)return;
+    changingPage=true;
+    previousPageButton.disabled=true;
+    nextPageButton.disabled=true;
+    const current=bookPages[currentPage],next=bookPages[nextIndex];
+    next.scrollTop=0;
+    current.classList.remove('active');
+    current.classList.add(direction==='next'?'turning-next':'turning-prev');
+    next.classList.remove('active','turning-next','turning-prev');
+    current.setAttribute('aria-hidden','true');
+    setTimeout(()=>{
+      next.classList.add('active');
+      next.setAttribute('aria-hidden','false');
+    },calm.matches?0:420);
+    setTimeout(()=>{
+      current.classList.remove('turning-next','turning-prev');
+      next.classList.add('active');
+      currentPage=nextIndex;
+      changingPage=false;
+      previousPageButton.disabled=currentPage===0;
+      nextPageButton.disabled=currentPage===bookPages.length-1;
+      pageStatus.textContent=`Page ${currentPage+1} of ${bookPages.length}`;
+    },calm.matches?0:850);
+  }
+  previousPageButton?.addEventListener('click',()=>showBookPage(currentPage-1,'prev'));
+  nextPageButton?.addEventListener('click',()=>showBookPage(currentPage+1,'next'));
+  addEventListener('keydown',event=>{
+    if(!document.body.classList.contains('open')||changingPage)return;
+    if(event.key==='ArrowRight')showBookPage(currentPage+1,'next');
+    if(event.key==='ArrowLeft')showBookPage(currentPage-1,'prev');
+  });
   setOpen(true);
 }else{
   startScene();
