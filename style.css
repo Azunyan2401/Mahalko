@@ -278,6 +278,7 @@ body.bouquet-page{
 .open #cover .cover-lily span{opacity:1;transform:rotate(var(--petal-angle,0deg)) scaleY(1)}
 .open main{animation:card-reveal 800ms cubic-bezier(.2,.8,.2,1) 250ms both}
 @keyframes lily-form{0%{opacity:0;transform:translateX(-50%) scale(.12) rotate(-35deg)}35%{opacity:1;transform:translateX(-50%) scale(.45) rotate(-15deg)}75%{opacity:1;transform:translateX(-50%) scale(.92) rotate(8deg)}100%{opacity:1;transform:translateX(-50%) scale(1.08) rotate(0deg)}}
+@keyframes reduced-lily{from{opacity:0;transform:translateX(-50%) scale(.12)}to{opacity:1;transform:translateX(-50%) scale(.9)}}
 @keyframes petal-unfurl{0%{opacity:0;transform:rotate(var(--petal-angle,0deg)) scaleY(.08) scaleX(.7)}55%{opacity:1;transform:rotate(var(--petal-angle,0deg)) scaleY(1.08) scaleX(1.04)}100%{opacity:1;transform:rotate(var(--petal-angle,0deg)) scaleY(1) scaleX(1)}}
 @keyframes untie-loop-left{0%{transform:rotate(28deg);opacity:1}25%{transform:translate(-8px,8px) rotate(-8deg) scale(.95);opacity:1}58%{transform:translate(-38px,16px) rotate(-52deg) scale(.68);opacity:.85}100%{transform:translate(-58px,34px) rotate(-82deg) scale(.38);opacity:0}}
 @keyframes untie-loop-right{0%{transform:scaleX(-1) rotate(28deg);opacity:1}38%{transform:translate(3px,6px) scaleX(-1) rotate(8deg) scale(.94);opacity:1}72%{transform:translate(13px,3px) scaleX(-1) rotate(-24deg) scale(.72);opacity:.8}100%{transform:translate(24px,-12px) scaleX(-1) rotate(-48deg) scale(.45);opacity:0}}

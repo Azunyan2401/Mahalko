@@ -114,7 +114,18 @@ function setOpen(open){
 }
 const openButton=document.querySelector('#open');
 openButton.addEventListener('click',()=>{
-  window.location.href='bouquet.html';
+  if(!musicChosen)setMusicEnabled(true);
+  openButton.disabled=true;
+  document.body.classList.add('opening');
+
+  const bloomDelay=calm.matches?150:1550;
+  const pageDelay=calm.matches?650:3450;
+  bloomBurstTimer=setTimeout(()=>{
+    lilyBurst(c.width*.5,c.height*.17+32);
+  },bloomDelay);
+  openTimer=setTimeout(()=>{
+    window.location.href='bouquet.html';
+  },pageDelay);
 });
 document.querySelector('#close').addEventListener('click',()=>setOpen(false));
 const bookPages=[...document.querySelectorAll('.book-page')];
