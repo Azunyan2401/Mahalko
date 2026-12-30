@@ -150,7 +150,7 @@ addEventListener('keydown',event=>{
   if(event.key==='ArrowRight')showBookPage(currentPage+1,'next');
   if(event.key==='ArrowLeft')showBookPage(currentPage-1,'prev');
 });
-if(new URLSearchParams(location.search).get('open')==='1'){
+if(location.hash === '#letter'){
   setOpen(true);
 }else{
   startScene();
