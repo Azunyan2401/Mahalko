@@ -36,14 +36,6 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 #cover h2{margin:0;font-size:clamp(2rem,9vw,4rem)}
 #cover button{background:var(--sky);color:var(--ink)}
 
-#cover{
-  transition:transform 1.2s ease-in-out, opacity 900ms ease, visibility 0s 1.2s;
-}
-.cover-transition #cover{
-  opacity:0;
-  transform:perspective(1400px) translateX(-38px) rotateY(-18deg) scale(.96);
-  pointer-events:none;
-}
 
 
 .open #cover{transform:perspective(1400px) rotateY(-105deg);visibility:hidden}

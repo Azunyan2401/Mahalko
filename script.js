@@ -111,11 +111,16 @@ function setOpen(open){
   scrollTo(0,0);
   if(!open){flowers=[];sparks=[];rockets=[]}
   startScene(!open);
+  if(!open){
+    coverOpenButton.disabled=false;
+    coverOpenButton.removeAttribute('aria-busy');
+    coverOpenButton.textContent='Open card';
+    if(location.hash === '#letter')history.replaceState(null,'',location.pathname+location.search);
+  }
 }
 document.querySelector('#close').addEventListener('click',()=>setOpen(false));
 const coverOpenButton=document.querySelector('#open');
 coverOpenButton?.addEventListener('click',()=>{
-  if(location.hash === '#letter')return;
   if(coverOpenButton.disabled)return;
   if(!musicChosen)setMusicEnabled(true);
   coverOpenButton.disabled=true;
@@ -125,12 +130,8 @@ coverOpenButton?.addEventListener('click',()=>{
     lilyBurst(c.width*.5,c.height*.17+32);
   },1550);
   openTimer=setTimeout(()=>{
-    document.body.classList.add('cover-transition');
-  },6000);
-  setTimeout(()=>{
-    document.body.classList.remove('cover-transition');
     setOpen(true);
-  },6900);
+  },6000);
 });
 addEventListener('pagehide',()=>{
   clearTimeout(openTimer);
