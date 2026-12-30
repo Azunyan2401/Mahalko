@@ -59,6 +59,8 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 .opening #cover .cover-lily span:nth-child(6){animation-delay:2150ms}
 .open #cover .cover-lily{opacity:1;transform:translateX(-50%) scale(1.08) rotate(0deg)}
 .open #cover .cover-lily span{opacity:1;transform:rotate(var(--petal-angle,0deg)) scaleY(1)}
+.open #cover{pointer-events:none}
+.open #cover .cover-lily{opacity:0!important;visibility:hidden;transition:opacity 300ms ease}
 .open main{animation:card-reveal 800ms cubic-bezier(.2,.8,.2,1) 250ms both}
 @keyframes lily-form{0%{opacity:0;transform:translateX(-50%) scale(.12) rotate(-35deg)}35%{opacity:1;transform:translateX(-50%) scale(.45) rotate(-15deg)}75%{opacity:1;transform:translateX(-50%) scale(.92) rotate(8deg)}100%{opacity:1;transform:translateX(-50%) scale(1.08) rotate(0deg)}}
 @keyframes reduced-lily{from{opacity:0;transform:translateX(-50%) scale(.12)}to{opacity:1;transform:translateX(-50%) scale(.9)}}
