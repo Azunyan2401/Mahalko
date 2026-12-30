@@ -102,6 +102,12 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
     padding: 0;
   }
 
+  html,
+  body {
+    min-height: 100%;
+    overflow-y: auto;
+  }
+
   canvas {
     width: 100vw;
     height: 100dvh;
@@ -148,6 +154,10 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
       max(12px, env(safe-area-inset-bottom, 0px));
   }
 
+  .open main {
+    pointer-events: auto;
+  }
+
   h1 {
     font-size: clamp(1.45rem, 7vw, 2rem);
   }
@@ -158,24 +168,31 @@ main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align
 
   .book {
     width: min(94vw, 760px);
-    height: min(58dvh, 470px);
+    height: min(62dvh, 470px);
     min-height: 320px;
   }
 
   .book-page {
-    gap: 10px;
-    justify-content: flex-start;
+    display: block;
     padding: 24px 20px 54px;
     overflow-y: auto;
+    touch-action: pan-y;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    user-select: text;
+    -webkit-user-select: text;
   }
 
   .book-page p {
-    flex-shrink: 0;
     font-size: clamp(.92rem, 4vw, 1rem);
     line-height: 1.55;
+    margin: 0 0 16px;
+  }
+
+  .book-page p:last-child {
+    margin-bottom: 0;
   }
 
   .book-controls {
