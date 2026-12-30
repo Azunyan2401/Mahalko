@@ -150,11 +150,13 @@ coverOpenButton?.addEventListener('click',()=>{
   bloomBurstTimer=setTimeout(()=>{
     lilyBurst(c.width*.5,c.height*.17+32);
   },1550);
-  openTimer=setTimeout(()=>{
+  const transitionTimer=setTimeout(()=>{
     document.querySelector('.book-transition')?.classList.add('active');
   },4500);
   openTimer=setTimeout(()=>{
-    location.replace('./letter.html');
+    clearTimeout(transitionTimer);
+    document.querySelector('.book-transition')?.classList.add('active');
+    window.location.assign('./letter.html');
   },6000);
 });
 addEventListener('pagehide',()=>{
