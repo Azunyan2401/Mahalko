@@ -44,6 +44,8 @@ function lily(f,now){
 }
 function lilyConstellation(now){
   const minSize=Math.min(c.width,c.height);
+  const slowPulse=.86+.14*Math.sin(Math.floor(now/500)*.001);
+  const isSmallScreen=minSize<700;
   const formations=[
     {cx:c.width*.18,cy:c.height*.24,r:minSize*.078,phase:.2,tilt:-.18},
     {cx:c.width*.82,cy:c.height*.31,r:minSize*.065,phase:1.7,tilt:.28},
@@ -51,16 +53,16 @@ function lilyConstellation(now){
     {cx:c.width*.23,cy:c.height*.76,r:minSize*.058,phase:4.5,tilt:-.32}
   ];
   for(const flower of formations){
-    const pulse=.72+.28*Math.sin(now*.001+flower.phase);
+    const pulse=isSmallScreen?.92:(slowPulse*.92+.08*Math.sin(flower.phase));
     x.save();
     x.globalCompositeOperation='screen';
     x.translate(flower.cx,flower.cy);
     x.rotate(flower.tilt);
-    x.lineWidth=1.35;
+    x.lineWidth=isSmallScreen?.85:1.15;
     x.strokeStyle=`rgba(210,229,255,${.58*pulse})`;
     x.fillStyle=`rgba(255,248,234,${.98*pulse})`;
     x.shadowColor='#DCEAFF';
-    x.shadowBlur=14*pulse;
+    x.shadowBlur=isSmallScreen?0:8*pulse;
 
     const petalPoints=[];
     for(let i=0;i<6;i++){
@@ -84,28 +86,24 @@ function lilyConstellation(now){
       x.stroke();
     }
 
-    for(const tip of petalPoints){
-      x.beginPath();
-      x.arc(tip.x,tip.y,1.55*pulse,0,Math.PI*2);
-      x.fill();
-    }
-
     x.beginPath();
-    x.arc(0,0,2.4*pulse,0,Math.PI*2);
+    x.arc(0,0,isSmallScreen?1.4*pulse:2*pulse,0,Math.PI*2);
     x.fill();
 
-    for(let i=0;i<6;i++){
-      const angle=i*Math.PI/3-Math.PI/2;
-      const xEnd=Math.cos(angle)*flower.r*.38;
-      const yEnd=Math.sin(angle)*flower.r*.38;
-      x.beginPath();
-      x.moveTo(Math.cos(angle)*flower.r*.12,Math.sin(angle)*flower.r*.12);
-      x.quadraticCurveTo(xEnd*.55,yEnd*.55,xEnd,yEnd);
-      x.stroke();
-      x.beginPath();
-      x.arc(xEnd,yEnd,1*pulse,0,Math.PI*2);
-      x.fillStyle='rgba(244,197,91,.95)';
-      x.fill();
+    if(!isSmallScreen){
+      for(let i=0;i<6;i++){
+        const angle=i*Math.PI/3-Math.PI/2;
+        const xEnd=Math.cos(angle)*flower.r*.38;
+        const yEnd=Math.sin(angle)*flower.r*.38;
+        x.beginPath();
+        x.moveTo(Math.cos(angle)*flower.r*.12,Math.sin(angle)*flower.r*.12);
+        x.lineTo(xEnd,yEnd);
+        x.stroke();
+        x.beginPath();
+        x.arc(xEnd,yEnd,1*pulse,0,Math.PI*2);
+        x.fillStyle='rgba(244,197,91,.95)';
+        x.fill();
+      }
     }
     x.fillStyle=`rgba(255,248,234,${.98*pulse})`;
     x.restore();
