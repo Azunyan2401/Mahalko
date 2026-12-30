@@ -67,8 +67,6 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 .opening .bloom-lily span{animation:petal-unfurl 900ms cubic-bezier(.22,1,.36,1) 1550ms both}
 .opening .bloom-lily span:nth-child(2){animation-delay:1670ms}.opening .bloom-lily span:nth-child(3){animation-delay:1790ms}.opening .bloom-lily span:nth-child(4){animation-delay:1910ms}.opening .bloom-lily span:nth-child(5){animation-delay:2030ms}.opening .bloom-lily span:nth-child(6){animation-delay:2150ms}
 .open .bloom-lily{z-index:1;opacity:1;transform:translateX(-50%) scale(1.08) rotate(0deg)}
-.open .bloom-lily span{opacity:1;transform:rotate(var(--petal-angle,0deg)) scaleY(1)}
-.open .bloom-lily i{opacity:1}
 .open main{animation:card-reveal 800ms cubic-bezier(.2,.8,.2,1) 250ms both}
 @keyframes lily-form{0%{opacity:0;transform:translateX(-50%) scale(.12) rotate(-35deg)}35%{opacity:1;transform:translateX(-50%) scale(.45) rotate(-15deg)}75%{opacity:1;transform:translateX(-50%) scale(.92) rotate(8deg)}100%{opacity:1;transform:translateX(-50%) scale(1.08) rotate(0deg)}}
 @keyframes reduced-lily{from{opacity:0;transform:translateX(-50%) scale(.12)}to{opacity:1;transform:translateX(-50%) scale(.9)}}
