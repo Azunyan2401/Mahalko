@@ -62,11 +62,11 @@ function lilyConstellation(now){
     }
     x.save();
     x.globalCompositeOperation='screen';
-    x.lineWidth=1;
-    x.strokeStyle=`rgba(210,229,255,${.16*pulse})`;
-    x.fillStyle=`rgba(255,248,234,${.82*pulse})`;
+    x.lineWidth=1.5;
+    x.strokeStyle=`rgba(210,229,255,${.52*pulse})`;
+    x.fillStyle=`rgba(255,248,234,${.96*pulse})`;
     x.shadowColor='#DCEAFF';
-    x.shadowBlur=9*pulse;
+    x.shadowBlur=14*pulse;
     for(let i=1;i<=6;i++){
       const point=points[i];
       const next=points[i===6?1:i+1];
