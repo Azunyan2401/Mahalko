@@ -36,6 +36,15 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 #cover h2{margin:0;font-size:clamp(2rem,9vw,4rem)}
 #cover button{background:var(--sky);color:var(--ink)}
 
+#cover{
+  transition:transform 1.2s ease-in-out, opacity 900ms ease, visibility 0s 1.2s;
+}
+.cover-transition #cover{
+  opacity:0;
+  transform:perspective(1400px) translateX(-38px) rotateY(-18deg) scale(.96);
+  pointer-events:none;
+}
+
 #cover .bouquet-button{
   display:block!important;
   position:relative;
@@ -228,6 +237,11 @@ body.bouquet-page{
   justify-content:center;
   overflow:hidden;
   background:var(--night-sky) fixed;
+  animation:bouquet-page-enter 900ms cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes bouquet-page-enter{
+  from{opacity:0;transform:scale(.985)}
+  to{opacity:1;transform:scale(1)}
 }
 .bouquet-page-main{
   min-height:100vh;

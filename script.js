@@ -126,7 +126,12 @@ openButton.addEventListener('click',()=>{
   bloomBurstTimer=setTimeout(()=>{
     lilyBurst(c.width*.5,c.height*.17+32);
   },bloomDelay);
-  openTimer=setTimeout(()=>window.location.assign('bouquet.html'),pageDelay);
+  openTimer=setTimeout(()=>{
+    document.body.classList.add('cover-transition');
+  },pageDelay);
+  setTimeout(()=>{
+    window.location.assign('./bouquet.html');
+  },pageDelay+900);
 });
 document.querySelector('#close').addEventListener('click',()=>setOpen(false));
 const bookPages=[...document.querySelectorAll('.book-page')];
