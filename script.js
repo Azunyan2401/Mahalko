@@ -118,7 +118,7 @@ openButton.addEventListener('click',()=>{
   openButton.disabled=true;
   document.body.classList.add('opening');
   const burstDelay=calm.matches?150:350;
-  const openDelay=burstDelay+lilyBurstDuration+150;
+  const openDelay=burstDelay+(calm.matches?350:1100);
   bloomBurstTimer=setTimeout(()=>lilyBurst(c.width*.5,c.height*.17+32),burstDelay);
   openTimer=setTimeout(()=>{
     openButton.disabled=false;

@@ -269,6 +269,12 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 @keyframes book-flip-next{0%{transform:rotateY(0) translateZ(0);filter:brightness(1);box-shadow:-10px 16px 35px rgba(0,0,0,.35)}45%{transform:rotateY(-92deg) translateZ(16px);filter:brightness(.68);box-shadow:-35px 28px 55px rgba(0,0,0,.48)}100%{transform:rotateY(-180deg) translateZ(0);filter:brightness(.55);box-shadow:-8px 12px 24px rgba(0,0,0,.25)}}
 @keyframes book-flip-prev{0%{transform:rotateY(0) translateZ(0);filter:brightness(1);box-shadow:10px 16px 35px rgba(0,0,0,.35)}45%{transform:rotateY(92deg) translateZ(16px);filter:brightness(.68);box-shadow:35px 28px 55px rgba(0,0,0,.48)}100%{transform:rotateY(180deg) translateZ(0);filter:brightness(.55);box-shadow:8px 12px 24px rgba(0,0,0,.25)}}
 @media (prefers-reduced-motion:reduce){#cover,.ribbon-bow::before,.ribbon-bow::after,.ribbon-tail,.ribbon-bow span{transition:none;animation:none}#cover::before,#cover::after{animation:none}.opening #cover .ribbon-bow::before,.opening #cover .ribbon-bow::after,.opening #cover .ribbon-tail,.opening #cover .ribbon-bow span{transition:transform 300ms ease,opacity 300ms ease;opacity:0}.opening #cover .ribbon-bow::before{transform:translateX(-12px) rotate(-10deg) scale(.7)}.opening #cover .ribbon-bow::after{transform:translateX(12px) scaleX(-1) rotate(-10deg) scale(.7)}.opening #cover .tail-left{transform:translate(-8px,12px) rotate(28deg)}.opening #cover .tail-right{transform:translate(8px,12px) rotate(-28deg)}.opening #cover .ribbon-bow span{transform:translateY(12px) rotate(90deg) scale(.7)}.opening #cover .cover-lily{animation:reduced-lily 350ms ease 100ms both}.opening #cover .cover-lily span{animation:none;opacity:1;transform:rotate(var(--petal-angle,0deg)) scaleY(1)}.open main{animation:none}}
+@media (prefers-reduced-motion:reduce){
+  #cover .bouquet-button,
+  .bouquet,
+  .tap-message{animation:none}
+  .opening #open .bouquet{animation:none;opacity:0}
+}
 @media (prefers-reduced-motion:reduce){.book-page.active,.book-page.turning-next,.book-page.turning-prev{animation:none!important}}
 h1{font-size:clamp(1.6rem,6vw,2.6rem)}
 .year{font-size:clamp(5rem,24vw,9rem)}
