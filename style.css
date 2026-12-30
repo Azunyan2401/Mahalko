@@ -39,11 +39,11 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 
 
 .open #cover{transform:perspective(1400px) rotateY(-105deg);visibility:hidden}
-.opening #cover .ribbon-bow,
-.opening #cover .ribbon-bow::before,
-.opening #cover .ribbon-bow::after,
-.opening #cover .ribbon-tail,
-.opening #cover .ribbon-bow span{animation:none!important}
+.opening #cover .ribbon-bow::before{animation:shoelace-loop-left 2200ms cubic-bezier(.4,.1,.18,1) 180ms both}
+.opening #cover .ribbon-bow::after{animation:shoelace-loop-right 2200ms cubic-bezier(.4,.1,.18,1) 180ms both}
+.opening #cover .tail-left{animation:shoelace-tail-left 2600ms cubic-bezier(.38,.1,.22,1) 650ms both}
+.opening #cover .tail-right{animation:shoelace-tail-right 2600ms cubic-bezier(.38,.1,.22,1) 650ms both}
+.opening #cover .ribbon-bow span{animation:shoelace-knot 2200ms cubic-bezier(.38,.1,.22,1) both}
 .open #cover .ribbon-bow{opacity:0;transition:opacity 600ms ease}
 .open #cover .ribbon-bow::before,
 .open #cover .ribbon-bow::after,
@@ -64,6 +64,42 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 @keyframes petal-unfurl{0%{opacity:0;transform:rotate(var(--petal-angle,0deg)) scaleY(.08) scaleX(.7)}55%{opacity:1;transform:rotate(var(--petal-angle,0deg)) scaleY(1.08) scaleX(1.04)}100%{opacity:1;transform:rotate(var(--petal-angle,0deg)) scaleY(1) scaleX(1)}}
 @keyframes shooting-star{0%,58%,100%{opacity:0;transform:translate3d(0,0,0) rotate(-32deg) scaleX(.05)}60%{opacity:.22;transform:translate3d(-1vw,1vh,0) rotate(-32deg) scaleX(.4)}63%{opacity:.78;transform:translate3d(-3vw,3vh,0) rotate(-32deg) scaleX(.85)}66%{opacity:1;transform:translate3d(-6vw,5vh,0) rotate(-32deg) scaleX(1)}78%{opacity:.75;transform:translate3d(-20vw,18vh,0) rotate(-32deg) scaleX(.88)}86%{opacity:0;transform:translate3d(-42vw,38vh,0) rotate(-32deg) scaleX(.45)}}
 @keyframes ribbon-sway{from{rotate:-1.5deg}to{rotate:2deg}}
+@keyframes shoelace-knot{
+0%{transform:translate(0,0) rotate(8deg) scale(1);opacity:1}
+18%{transform:translate(-2px,1px) rotate(-5deg) scale(1.04,.96);opacity:1}
+38%{transform:translate(3px,3px) rotate(7deg) scale(.98,1.08);opacity:1}
+58%{transform:translate(-4px,6px) rotate(-3deg) scale(1.08,.88);opacity:1}
+78%{transform:translate(5px,10px) rotate(4deg) scale(.92,.82);opacity:.8}
+100%{transform:translate(0,18px) rotate(0deg) scale(.72,.68);opacity:0}
+}
+@keyframes shoelace-loop-left{
+0%{transform:rotate(18deg) skewY(-4deg) scale(1);opacity:1}
+20%{transform:translate(-4px,2px) rotate(12deg) skewY(-2deg) scale(.98,1);opacity:1}
+48%{transform:translate(-10px,4px) rotate(4deg) skewY(1deg) scale(.9,.94);opacity:1}
+72%{transform:translate(-18px,8px) rotate(-6deg) skewY(4deg) scale(.78,.82);opacity:.75}
+100%{transform:translate(-30px,16px) rotate(-16deg) skewY(7deg) scale(.58,.68);opacity:0}
+}
+@keyframes shoelace-loop-right{
+0%{transform:scaleX(-1) rotate(18deg) skewY(-4deg) scale(1);opacity:1}
+20%{transform:translate(4px,2px) scaleX(-1) rotate(12deg) skewY(-2deg) scale(.98,1);opacity:1}
+48%{transform:translate(10px,4px) scaleX(-1) rotate(4deg) skewY(1deg) scale(.9,.94);opacity:1}
+72%{transform:translate(18px,8px) scaleX(-1) rotate(-6deg) skewY(4deg) scale(.78,.82);opacity:.75}
+100%{transform:translate(30px,16px) scaleX(-1) rotate(-16deg) skewY(7deg) scale(.58,.68);opacity:0}
+}
+@keyframes shoelace-tail-left{
+0%{transform:rotate(13deg) scaleY(1);opacity:1}
+22%{transform:translate(-3px,5px) rotate(20deg) skewX(-3deg) scaleY(1.08);opacity:1}
+52%{transform:translate(-10px,14px) rotate(10deg) skewX(-7deg) scaleY(1.12);opacity:.95}
+78%{transform:translate(-19px,28px) rotate(-3deg) skewX(-10deg) scaleY(.92);opacity:.6}
+100%{transform:translate(-32px,44px) rotate(-16deg) skewX(-12deg) scaleY(.65);opacity:0}
+}
+@keyframes shoelace-tail-right{
+0%{transform:rotate(-13deg) scaleY(1);opacity:1}
+22%{transform:translate(3px,5px) rotate(-20deg) skewX(3deg) scaleY(1.08);opacity:1}
+52%{transform:translate(10px,14px) rotate(-10deg) skewX(7deg) scaleY(1.12);opacity:.95}
+78%{transform:translate(19px,28px) rotate(3deg) skewX(10deg) scaleY(.92);opacity:.6}
+100%{transform:translate(32px,44px) rotate(16deg) skewX(12deg) scaleY(.65);opacity:0}
+}
 @keyframes card-reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .book{position:relative;width:min(92vw,760px);height:min(55vh,540px);min-height:360px;margin:0 auto;perspective:1800px;transform-style:preserve-3d}
