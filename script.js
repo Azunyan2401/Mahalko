@@ -128,6 +128,7 @@ coverOpenButton?.addEventListener('click',()=>{
     document.body.classList.add('cover-transition');
   },6000);
   setTimeout(()=>{
+    sessionStorage.setItem('mahalkoFlow','bouquet');
     location.replace('./bouquet.html');
   },6900);
 });

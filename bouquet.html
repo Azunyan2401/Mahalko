@@ -5,7 +5,7 @@
 <title>A bouquet for you</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <style>
 body.bouquet-page{
   overflow:hidden!important;
@@ -43,13 +43,19 @@ body.bouquet-page.bouquet-page-leave{
 </button>
 </main>
 <script>
+if(sessionStorage.getItem('mahalkoFlow')==='letter'){
+  location.replace('index.html#letter');
+}else{
+  sessionStorage.setItem('mahalkoFlow','bouquet');
+}
 document.querySelector('#open').addEventListener('click',()=>{
   const button=document.querySelector('#open');
   if(button.disabled)return;
   button.disabled=true;
   document.body.classList.add('bouquet-page-leave');
   setTimeout(()=>{
-    window.location.assign('index.html#letter');
+    sessionStorage.setItem('mahalkoFlow','letter');
+    location.replace('index.html#letter');
   },2000);
 });
 </script>
