@@ -45,44 +45,69 @@ function lily(f,now){
 function lilyConstellation(now){
   const minSize=Math.min(c.width,c.height);
   const formations=[
-    {cx:c.width*.18,cy:c.height*.24,r:minSize*.078,phase:.2},
-    {cx:c.width*.82,cy:c.height*.31,r:minSize*.065,phase:1.7},
-    {cx:c.width*.72,cy:c.height*.78,r:minSize*.082,phase:3.1},
-    {cx:c.width*.23,cy:c.height*.76,r:minSize*.058,phase:4.5}
+    {cx:c.width*.18,cy:c.height*.24,r:minSize*.078,phase:.2,tilt:-.18},
+    {cx:c.width*.82,cy:c.height*.31,r:minSize*.065,phase:1.7,tilt:.28},
+    {cx:c.width*.72,cy:c.height*.78,r:minSize*.082,phase:3.1,tilt:.12},
+    {cx:c.width*.23,cy:c.height*.76,r:minSize*.058,phase:4.5,tilt:-.32}
   ];
   for(const flower of formations){
     const pulse=.72+.28*Math.sin(now*.001+flower.phase);
-    const points=[{x:flower.cx,y:flower.cy}];
-    for(let i=0;i<6;i++){
-      const angle=i*Math.PI/3-Math.PI/2;
-      points.push({
-        x:flower.cx+Math.cos(angle)*flower.r,
-        y:flower.cy+Math.sin(angle)*flower.r
-      });
-    }
     x.save();
     x.globalCompositeOperation='screen';
-    x.lineWidth=1.5;
-    x.strokeStyle=`rgba(210,229,255,${.52*pulse})`;
-    x.fillStyle=`rgba(255,248,234,${.96*pulse})`;
+    x.translate(flower.cx,flower.cy);
+    x.rotate(flower.tilt);
+    x.lineWidth=1.35;
+    x.strokeStyle=`rgba(210,229,255,${.58*pulse})`;
+    x.fillStyle=`rgba(255,248,234,${.98*pulse})`;
     x.shadowColor='#DCEAFF';
     x.shadowBlur=14*pulse;
-    for(let i=1;i<=6;i++){
-      const point=points[i];
-      const next=points[i===6?1:i+1];
+
+    const petalPoints=[];
+    for(let i=0;i<6;i++){
+      const angle=i*Math.PI/3-Math.PI/2;
+      const outerRadius=i%2===0?flower.r:flower.r*.82;
+      const innerRadius=i%2===0?flower.r*.58:flower.r*.48;
+      const side=i%2===0?flower.r*.28:flower.r*.22;
+      const tip={x:Math.cos(angle)*outerRadius,y:Math.sin(angle)*outerRadius};
+      const baseLeft={x:Math.cos(angle-Math.PI/3)*innerRadius,y:Math.sin(angle-Math.PI/3)*innerRadius};
+      const baseRight={x:Math.cos(angle+Math.PI/3)*innerRadius,y:Math.sin(angle+Math.PI/3)*innerRadius};
+      petalPoints.push(tip);
       x.beginPath();
-      x.moveTo(flower.cx,flower.cy);
-      x.lineTo(point.x,point.y);
-      x.lineTo(next.x,next.y);
-      x.closePath();
+      x.moveTo(0,0);
+      x.quadraticCurveTo(baseLeft.x-side*.25,baseLeft.y-side*.15,tip.x,tip.y);
+      x.quadraticCurveTo(baseRight.x+side*.25,baseRight.y+side*.15,0,0);
       x.stroke();
+
       x.beginPath();
-      x.arc(point.x,point.y,1.4*pulse,0,Math.PI*2);
+      x.moveTo(0,0);
+      x.lineTo(tip.x*.72,tip.y*.72);
+      x.stroke();
+    }
+
+    for(const tip of petalPoints){
+      x.beginPath();
+      x.arc(tip.x,tip.y,1.55*pulse,0,Math.PI*2);
       x.fill();
     }
+
     x.beginPath();
-    x.arc(flower.cx,flower.cy,2*pulse,0,Math.PI*2);
+    x.arc(0,0,2.4*pulse,0,Math.PI*2);
     x.fill();
+
+    for(let i=0;i<6;i++){
+      const angle=i*Math.PI/3-Math.PI/2;
+      const xEnd=Math.cos(angle)*flower.r*.38;
+      const yEnd=Math.sin(angle)*flower.r*.38;
+      x.beginPath();
+      x.moveTo(Math.cos(angle)*flower.r*.12,Math.sin(angle)*flower.r*.12);
+      x.quadraticCurveTo(xEnd*.55,yEnd*.55,xEnd,yEnd);
+      x.stroke();
+      x.beginPath();
+      x.arc(xEnd,yEnd,1*pulse,0,Math.PI*2);
+      x.fillStyle='rgba(244,197,91,.95)';
+      x.fill();
+    }
+    x.fillStyle=`rgba(255,248,234,${.98*pulse})`;
     x.restore();
   }
 }
