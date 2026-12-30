@@ -17,7 +17,7 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 #cover::before{animation:shooting-star 9s linear 1.2s infinite}
 #cover::after{top:48%;right:13%;animation:shooting-star 12s linear 5.6s infinite}
 #cover h2,#cover p,#cover button{position:relative;z-index:1}
-.ribbon-bow{position:absolute;z-index:1;top:17%;left:50%;width:112px;height:64px;transform:translateX(-50%);pointer-events:none}
+.ribbon-bow{display:block!important;position:absolute;z-index:12;top:5%;left:50%;width:112px;height:64px;transform:translateX(-50%);pointer-events:none;opacity:1!important}
 .ribbon-bow::before,.ribbon-bow::after{content:"";position:absolute;top:5px;width:48px;height:42px;border:8px solid #FF9EC4;border-radius:50% 50% 12% 50%;box-sizing:border-box;filter:drop-shadow(0 2px 1px rgba(0,0,0,.15));transition:transform 800ms cubic-bezier(.22,1,.36,1),opacity 700ms ease}
 .ribbon-bow::before{left:5px;transform:rotate(28deg)}
 .ribbon-bow::after{right:5px;transform:scaleX(-1) rotate(28deg)}
@@ -37,8 +37,10 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 #cover button{background:var(--sky);color:var(--ink)}
 
 #cover .bouquet-button{
+  display:block!important;
   position:relative;
-  z-index:2;
+  z-index:11;
+  flex:0 0 270px;
   width:240px;
   height:270px;
   margin:0;
@@ -84,11 +86,13 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
   transform:translateX(-50%) rotate(45deg);
 }
 .bouquet{
+  display:block!important;
   position:absolute;
   left:50%;
   bottom:8px;
   width:210px;
   height:230px;
+  opacity:1!important;
   transform:translateX(-50%);
   transform-origin:center bottom;
   filter:drop-shadow(0 18px 18px rgba(0,0,0,.28));
