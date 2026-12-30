@@ -39,20 +39,16 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 
 
 .open #cover{transform:perspective(1400px) rotateY(-105deg);visibility:hidden}
-.opening #cover .ribbon-bow::before{animation:untie-loop-left 2200ms cubic-bezier(.33,.1,.25,1) 260ms both}
-.opening #cover .ribbon-bow::after{animation:untie-loop-right 2200ms cubic-bezier(.33,.1,.25,1) 420ms both}
-.opening #cover .tail-left{animation:untie-tail-left 2500ms cubic-bezier(.33,.1,.25,1) 900ms both}
-.opening #cover .tail-right{animation:untie-tail-right 2500ms cubic-bezier(.33,.1,.25,1) 1050ms both}
-.opening #cover .ribbon-bow span{animation:untie-knot 1800ms cubic-bezier(.33,.1,.25,1) 0ms both}
-.open #cover .ribbon-bow::before{transform:translate(-24px,-12px) rotate(-48deg) scale(.45);opacity:0}
-.open #cover .ribbon-bow::after{transform:translate(24px,-12px) scaleX(-1) rotate(48deg) scale(.45);opacity:0}
-.open #cover .ribbon-tail{animation:none}
-.open #cover .tail-left{transform:translate(-22px,44px) rotate(-36deg) scaleY(.55);opacity:0}
-.open #cover .tail-right{transform:translate(22px,44px) rotate(36deg) scaleY(.55);opacity:0}
-.open #cover .ribbon-bow span{transform:translateY(34px) rotate(100deg) scale(.45);opacity:0}
-.open #cover .tail-left{transform:translate(-36px,70px) rotate(-48deg) scaleY(.5);opacity:0}
-.open #cover .tail-right{transform:translate(36px,70px) rotate(48deg) scaleY(.5);opacity:0}
-.open #cover .ribbon-bow span{transform:translateY(50px) rotate(150deg) scale(.3);opacity:0}
+.opening #cover .ribbon-bow,
+.opening #cover .ribbon-bow::before,
+.opening #cover .ribbon-bow::after,
+.opening #cover .ribbon-tail,
+.opening #cover .ribbon-bow span{animation:none!important}
+.open #cover .ribbon-bow{opacity:0;transition:opacity 600ms ease}
+.open #cover .ribbon-bow::before,
+.open #cover .ribbon-bow::after,
+.open #cover .ribbon-tail,
+.open #cover .ribbon-bow span{opacity:0}
 .opening #cover .cover-lily{animation:lily-form 1500ms cubic-bezier(.2,.8,.2,1) 1550ms both}
 .opening #cover .cover-lily span{animation:petal-unfurl 900ms cubic-bezier(.22,1,.36,1) 1550ms both}
 .opening #cover .cover-lily span:nth-child(2){animation-delay:1670ms}
@@ -66,11 +62,6 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 @keyframes lily-form{0%{opacity:0;transform:translateX(-50%) scale(.12) rotate(-35deg)}35%{opacity:1;transform:translateX(-50%) scale(.45) rotate(-15deg)}75%{opacity:1;transform:translateX(-50%) scale(.92) rotate(8deg)}100%{opacity:1;transform:translateX(-50%) scale(1.08) rotate(0deg)}}
 @keyframes reduced-lily{from{opacity:0;transform:translateX(-50%) scale(.12)}to{opacity:1;transform:translateX(-50%) scale(.9)}}
 @keyframes petal-unfurl{0%{opacity:0;transform:rotate(var(--petal-angle,0deg)) scaleY(.08) scaleX(.7)}55%{opacity:1;transform:rotate(var(--petal-angle,0deg)) scaleY(1.08) scaleX(1.04)}100%{opacity:1;transform:rotate(var(--petal-angle,0deg)) scaleY(1) scaleX(1)}}
-@keyframes untie-loop-left{0%{transform:rotate(18deg) skewY(-4deg) scale(1);opacity:1}18%{transform:translate(-3px,2px) rotate(12deg) skewY(-2deg) scale(.98);opacity:1}45%{transform:translate(-11px,7px) rotate(2deg) skewY(2deg) scale(.92);opacity:1}72%{transform:translate(-18px,12px) rotate(-10deg) skewY(5deg) scale(.82);opacity:.7}100%{transform:translate(-28px,22px) rotate(-22deg) skewY(8deg) scale(.62);opacity:0}}
-@keyframes untie-loop-right{0%{transform:scaleX(-1) rotate(18deg) skewY(-4deg) scale(1);opacity:1}18%{transform:translate(3px,2px) scaleX(-1) rotate(12deg) skewY(-2deg) scale(.98);opacity:1}45%{transform:translate(11px,7px) scaleX(-1) rotate(2deg) skewY(2deg) scale(.92);opacity:1}72%{transform:translate(18px,12px) scaleX(-1) rotate(-10deg) skewY(5deg) scale(.82);opacity:.7}100%{transform:translate(28px,22px) scaleX(-1) rotate(-22deg) skewY(8deg) scale(.62);opacity:0}}
-@keyframes untie-tail-left{0%{transform:rotate(13deg) scaleY(1);opacity:1}22%{transform:translate(-2px,6px) rotate(17deg) skewX(-2deg) scaleY(1.02);opacity:1}55%{transform:translate(-7px,20px) rotate(8deg) skewX(-5deg) scaleY(.96);opacity:.92}78%{transform:translate(-12px,34px) rotate(-4deg) skewX(-8deg) scaleY(.82);opacity:.55}100%{transform:translate(-18px,48px) rotate(-15deg) skewX(-10deg) scaleY(.58);opacity:0}}
-@keyframes untie-tail-right{0%{transform:rotate(-13deg) scaleY(1);opacity:1}22%{transform:translate(2px,6px) rotate(-17deg) skewX(2deg) scaleY(1.02);opacity:1}55%{transform:translate(7px,20px) rotate(-8deg) skewX(5deg) scaleY(.96);opacity:.92}78%{transform:translate(12px,34px) rotate(4deg) skewX(8deg) scaleY(.82);opacity:.55}100%{transform:translate(18px,48px) rotate(15deg) skewX(10deg) scaleY(.58);opacity:0}}
-@keyframes untie-knot{0%{transform:rotate(8deg) scale(1);opacity:1}20%{transform:translateY(2px) rotate(5deg) scale(1.02);opacity:1}48%{transform:translateY(7px) rotate(-2deg) scale(.96);opacity:1}72%{transform:translateY(13px) rotate(-8deg) scale(.78);opacity:.72}100%{transform:translateY(24px) rotate(-14deg) scale(.48);opacity:0}}
 @keyframes shooting-star{0%,58%,100%{opacity:0;transform:translate3d(0,0,0) rotate(-32deg) scaleX(.05)}60%{opacity:.22;transform:translate3d(-1vw,1vh,0) rotate(-32deg) scaleX(.4)}63%{opacity:.78;transform:translate3d(-3vw,3vh,0) rotate(-32deg) scaleX(.85)}66%{opacity:1;transform:translate3d(-6vw,5vh,0) rotate(-32deg) scaleX(1)}78%{opacity:.75;transform:translate3d(-20vw,18vh,0) rotate(-32deg) scaleX(.88)}86%{opacity:0;transform:translate3d(-42vw,38vh,0) rotate(-32deg) scaleX(.45)}}
 @keyframes ribbon-sway{from{rotate:-1.5deg}to{rotate:2deg}}
 @keyframes card-reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
