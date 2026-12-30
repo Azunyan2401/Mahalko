@@ -114,18 +114,19 @@ function setOpen(open){
 }
 const openButton=document.querySelector('#open');
 openButton.addEventListener('click',()=>{
+  if(openButton.disabled)return;
   if(!musicChosen)setMusicEnabled(true);
   openButton.disabled=true;
+  openButton.setAttribute('aria-busy','true');
+  openButton.textContent='Watch the lilies bloom...';
   document.body.classList.add('opening');
 
   const bloomDelay=calm.matches?150:1550;
-  const pageDelay=calm.matches?5000:5000;
+  const pageDelay=6000;
   bloomBurstTimer=setTimeout(()=>{
     lilyBurst(c.width*.5,c.height*.17+32);
   },bloomDelay);
-  openTimer=setTimeout(()=>{
-    window.location.href='bouquet.html';
-  },pageDelay);
+  openTimer=setTimeout(()=>window.location.assign('bouquet.html'),pageDelay);
 });
 document.querySelector('#close').addEventListener('click',()=>setOpen(false));
 const bookPages=[...document.querySelectorAll('.book-page')];
