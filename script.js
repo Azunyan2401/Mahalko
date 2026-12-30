@@ -42,30 +42,10 @@ function lily(f,now){
   x.globalAlpha=alpha;x.fillStyle='#F4C55B';x.shadowBlur=0;x.beginPath();x.arc(0,0,Math.max(2,r*.06),0,Math.PI*2);x.fill();
   x.restore();
 }
-const starField=[];
-for(let i=0;i<90;i++){
-  const seed=i+1;
-  starField.push({
-    x:(seed*47.13%100)/100,
-    y:(seed*73.71%100)/100,
-    r:.55+(seed*19%100)/100*1.15,
-    phase:(seed*31%360)*Math.PI/180,
-    warm:seed%11===0
-  });
-}
 function draw(now){
   const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):0;
   lastFrame=now;
   x.clearRect(0,0,c.width,c.height);
-  for(const star of starField){
-    const pulse=.55+.45*Math.sin(now*.0014+star.phase);
-    x.beginPath();
-    x.fillStyle=star.warm?`rgba(255,224,175,${.45*pulse})`:`rgba(255,255,255,${.55*pulse})`;
-    x.shadowColor=star.warm?'#FFE0AF':'#DCEAFF';
-    x.shadowBlur=star.r*3*pulse;
-    x.arc(star.x*c.width,star.y*c.height,star.r*pulse,0,Math.PI*2);
-    x.fill();
-  }
   flowers=flowers.filter(f=>now-f.started<f.duration);
   for(const f of flowers){
     if(!f.flying)continue;
