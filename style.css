@@ -96,3 +96,194 @@ main{justify-content:center}
 .message{display:flex;flex-direction:column;gap:14px;max-width:34em;padding:20px;border-radius:16px;background:rgba(10, 47, 182, 0.8);line-height:1.6}
 main{height:auto;min-height:100vh;min-height:100dvh;justify-content:center;align-items:center;overflow:visible;padding:max(24px,env(safe-area-inset-top,0px)) 24px max(24px,env(safe-area-inset-bottom,0px))}
 .message{width:min(100%,34em);box-sizing:border-box}
+
+@media (max-width: 600px), (pointer: coarse) {
+  :root {
+    padding: 0;
+  }
+
+  canvas {
+    width: 100vw;
+    height: 100dvh;
+  }
+
+  button {
+    min-height: 44px;
+  }
+
+  #music-toggle {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    right: max(8px, env(safe-area-inset-right, 0px));
+  }
+
+  #cover {
+    padding:
+      max(24px, env(safe-area-inset-top, 0px))
+      max(16px, env(safe-area-inset-right, 0px))
+      max(24px, env(safe-area-inset-bottom, 0px))
+      max(16px, env(safe-area-inset-left, 0px));
+  }
+
+  #cover h2 {
+    max-width: 12em;
+  }
+
+  #cover p {
+    max-width: 18em;
+  }
+
+  #cover button {
+    min-width: 150px;
+  }
+
+  main {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    justify-content: center;
+    gap: 8px;
+    padding:
+      calc(56px + env(safe-area-inset-top, 0px))
+      max(12px, env(safe-area-inset-left, 0px))
+      max(12px, env(safe-area-inset-bottom, 0px));
+  }
+
+  h1 {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+  }
+
+  .year {
+    font-size: clamp(4.25rem, 20vw, 7rem);
+  }
+
+  .book {
+    width: min(94vw, 760px);
+    height: min(48dvh, 430px);
+    min-height: 280px;
+  }
+
+  .book-page {
+    gap: 10px;
+    padding: 22px 22px 46px;
+  }
+
+  .book-page p {
+    font-size: clamp(.82rem, 3.7vw, 1rem);
+    line-height: 1.48;
+  }
+
+  .book-controls {
+    height: 48px;
+  }
+
+  .book-controls button {
+    width: 44px;
+    height: 44px;
+  }
+
+  #music-player {
+    width: min(70vw, 260px);
+  }
+
+  .actions {
+    min-height: 44px;
+  }
+
+  .actions button {
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 700px) {
+  main {
+    padding-top: calc(48px + env(safe-area-inset-top, 0px));
+  }
+
+  .ribbon-bow {
+    top: 9%;
+  }
+
+  .cover-lily {
+    top: calc(9% - 28px);
+  }
+
+  #cover {
+    gap: 10px;
+  }
+
+  #cover h2 {
+    font-size: clamp(1.55rem, 7.5vw, 2.4rem);
+  }
+
+  .book {
+    height: 42dvh;
+    min-height: 260px;
+  }
+
+  .book-page {
+    padding: 16px 16px 42px;
+  }
+
+  .book-page p {
+    font-size: clamp(.78rem, 3.5vw, .92rem);
+    line-height: 1.38;
+  }
+
+  #music-player {
+    width: min(55vw, 220px);
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .book-page {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #cover {
+    gap: 6px;
+  }
+
+  .ribbon-bow,
+  .cover-lily {
+    top: 5%;
+  }
+
+  #cover h2 {
+    max-width: 20em;
+    font-size: clamp(1.35rem, 5vw, 2.2rem);
+  }
+
+  main {
+    min-height: 100dvh;
+    padding-top: calc(44px + env(safe-area-inset-top, 0px));
+  }
+
+  h1 {
+    font-size: 1.35rem;
+  }
+
+  .year {
+    display: none;
+  }
+
+  .book {
+    height: min(58dvh, 280px);
+    min-height: 220px;
+  }
+
+  .book-page {
+    padding: 12px 18px 42px;
+  }
+
+  .book-page p {
+    font-size: clamp(.74rem, 2.8vh, .9rem);
+    line-height: 1.35;
+  }
+
+  #music-player {
+    display: none;
+  }
+}
