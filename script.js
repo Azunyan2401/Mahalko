@@ -46,11 +46,6 @@ function draw(now){
   const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):0;
   lastFrame=now;
   x.clearRect(0,0,c.width,c.height);
-  if(document.body.classList.contains('open')&&!document.body.classList.contains('opening')){
-    flowers=[];
-    rockets=[];
-    sparks=[];
-  }
   flowers=flowers.filter(f=>now-f.started<f.duration);
   for(const f of flowers){
     if(!f.flying)continue;
@@ -89,15 +84,16 @@ musicPlayer.addEventListener('load',()=>{if(musicEnabled)sendMusicCommand('playV
 musicButton.addEventListener('click',()=>{musicChosen=true;setMusicEnabled(!musicEnabled)});
 function effectPoint(frontPage){
   if(frontPage)return{x:c.width*(Math.random()<.5?.12:.88),y:c.height*(Math.random()<.5?.16:.84)};
-  return{x:c.width*(.1+Math.random()*.8),y:c.height*(.08+Math.random()*.55)};
+  const side=Math.random()<.5?-.1:.1;
+  return{x:c.width*(side<0?.12:.88),y:c.height*(.12+Math.random()*0.76)};
 }
 function startScene(immediate=true){
   clearInterval(timer);
-  if(document.body.classList.contains('open'))return;
   if(calm.matches)return;
   if(immediate){
-    const frontPage=!document.body.classList.contains('open'),flowerPoint=effectPoint(frontPage),fireworkPoint=effectPoint(frontPage);
-    burst(flowerPoint.x,flowerPoint.y,frontPage ? 0.5 : 1);
+    const frontPage=!document.body.classList.contains('open'),flowerPoint=effectPoint(frontPage);
+    burst(flowerPoint.x,flowerPoint.y,frontPage ? 0.5 : .55);
+    const fireworkPoint=effectPoint(frontPage);
     firework(fireworkPoint.x,fireworkPoint.y);
   }
   timer=setInterval(()=>{
