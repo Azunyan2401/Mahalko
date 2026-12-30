@@ -42,78 +42,30 @@ function lily(f,now){
   x.globalAlpha=alpha;x.fillStyle='#F4C55B';x.shadowBlur=0;x.beginPath();x.arc(0,0,Math.max(2,r*.06),0,Math.PI*2);x.fill();
   x.restore();
 }
-function lilyConstellation(now){
-  const minSize=Math.min(c.width,c.height);
-  const slowPulse=.86+.14*Math.sin(Math.floor(now/500)*.001);
-  const isSmallScreen=minSize<700;
-  const formations=[
-    {cx:c.width*.18,cy:c.height*.24,r:minSize*.078,phase:.2,tilt:-.18},
-    {cx:c.width*.82,cy:c.height*.31,r:minSize*.065,phase:1.7,tilt:.28},
-    {cx:c.width*.72,cy:c.height*.78,r:minSize*.082,phase:3.1,tilt:.12},
-    {cx:c.width*.23,cy:c.height*.76,r:minSize*.058,phase:4.5,tilt:-.32}
-  ];
-  for(const flower of formations){
-    const pulse=isSmallScreen?.92:(slowPulse*.92+.08*Math.sin(flower.phase));
-    x.save();
-    x.globalCompositeOperation='screen';
-    x.translate(flower.cx,flower.cy);
-    x.rotate(flower.tilt);
-    x.lineWidth=isSmallScreen?.85:1.15;
-    x.strokeStyle=`rgba(210,229,255,${.58*pulse})`;
-    x.fillStyle=`rgba(255,248,234,${.98*pulse})`;
-    x.shadowColor='#DCEAFF';
-    x.shadowBlur=isSmallScreen?0:8*pulse;
-
-    const petalPoints=[];
-    for(let i=0;i<6;i++){
-      const angle=i*Math.PI/3-Math.PI/2;
-      const outerRadius=i%2===0?flower.r:flower.r*.82;
-      const innerRadius=i%2===0?flower.r*.58:flower.r*.48;
-      const side=i%2===0?flower.r*.28:flower.r*.22;
-      const tip={x:Math.cos(angle)*outerRadius,y:Math.sin(angle)*outerRadius};
-      const baseLeft={x:Math.cos(angle-Math.PI/3)*innerRadius,y:Math.sin(angle-Math.PI/3)*innerRadius};
-      const baseRight={x:Math.cos(angle+Math.PI/3)*innerRadius,y:Math.sin(angle+Math.PI/3)*innerRadius};
-      petalPoints.push(tip);
-      x.beginPath();
-      x.moveTo(0,0);
-      x.quadraticCurveTo(baseLeft.x-side*.25,baseLeft.y-side*.15,tip.x,tip.y);
-      x.quadraticCurveTo(baseRight.x+side*.25,baseRight.y+side*.15,0,0);
-      x.stroke();
-
-      x.beginPath();
-      x.moveTo(0,0);
-      x.lineTo(tip.x*.72,tip.y*.72);
-      x.stroke();
-    }
-
-    x.beginPath();
-    x.arc(0,0,isSmallScreen?1.4*pulse:2*pulse,0,Math.PI*2);
-    x.fill();
-
-    if(!isSmallScreen){
-      for(let i=0;i<6;i++){
-        const angle=i*Math.PI/3-Math.PI/2;
-        const xEnd=Math.cos(angle)*flower.r*.38;
-        const yEnd=Math.sin(angle)*flower.r*.38;
-        x.beginPath();
-        x.moveTo(Math.cos(angle)*flower.r*.12,Math.sin(angle)*flower.r*.12);
-        x.lineTo(xEnd,yEnd);
-        x.stroke();
-        x.beginPath();
-        x.arc(xEnd,yEnd,1*pulse,0,Math.PI*2);
-        x.fillStyle='rgba(244,197,91,.95)';
-        x.fill();
-      }
-    }
-    x.fillStyle=`rgba(255,248,234,${.98*pulse})`;
-    x.restore();
-  }
+const starField=[];
+for(let i=0;i<90;i++){
+  const seed=i+1;
+  starField.push({
+    x:(seed*47.13%100)/100,
+    y:(seed*73.71%100)/100,
+    r:.55+(seed*19%100)/100*1.15,
+    phase:(seed*31%360)*Math.PI/180,
+    warm:seed%11===0
+  });
 }
 function draw(now){
   const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):0;
   lastFrame=now;
   x.clearRect(0,0,c.width,c.height);
-  lilyConstellation(now);
+  for(const star of starField){
+    const pulse=.55+.45*Math.sin(now*.0014+star.phase);
+    x.beginPath();
+    x.fillStyle=star.warm?`rgba(255,224,175,${.45*pulse})`:`rgba(255,255,255,${.55*pulse})`;
+    x.shadowColor=star.warm?'#FFE0AF':'#DCEAFF';
+    x.shadowBlur=star.r*3*pulse;
+    x.arc(star.x*c.width,star.y*c.height,star.r*pulse,0,Math.PI*2);
+    x.fill();
+  }
   flowers=flowers.filter(f=>now-f.started<f.duration);
   for(const f of flowers){
     if(!f.flying)continue;
