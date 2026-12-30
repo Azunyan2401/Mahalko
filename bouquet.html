@@ -5,7 +5,7 @@
 <title>A bouquet for you</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body class="bouquet-page">
 <main class="bouquet-page-main">
@@ -26,7 +26,13 @@
 </main>
 <script>
 document.querySelector('#open').addEventListener('click',()=>{
-  window.location.href='index.html?open=1';
+  const button=document.querySelector('#open');
+  if(button.disabled)return;
+  button.disabled=true;
+  document.body.classList.add('bouquet-page-leave');
+  setTimeout(()=>{
+    window.location.href='index.html?open=1';
+  },2000);
 });
 </script>
 </body>
