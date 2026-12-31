@@ -115,6 +115,9 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 @keyframes card-reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .fireworks-setup{display:flex;align-items:center;justify-content:center;gap:10px}
+.fireworks-setup[hidden],
+#launch-rocket[hidden],
+#set-fireworks[hidden]{display:none!important}
 .fireworks-setup button{margin:0}
 #launch-rocket{
   position:fixed;
