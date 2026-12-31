@@ -124,22 +124,100 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
   z-index:7;
   left:auto;
   bottom:auto;
-  width:58px;
-  height:58px;
+  width:76px;
+  height:76px;
   padding:0;
   margin:0;
-  border:1px solid rgba(255,248,234,.5);
+  border:1px solid rgba(255,248,234,.35);
   border-radius:50%;
   background:rgba(10,18,38,.92);
   box-shadow:0 8px 24px rgba(0,0,0,.45);
-  font-size:2rem;
-  line-height:58px;
+  overflow:visible;
   transform:none;
   pointer-events:auto;
   cursor:pointer;
+  animation:rocket-wait 1.8s ease-in-out infinite;
 }
 #launch-rocket.launching{
   animation:rocket-launch 1500ms cubic-bezier(.16,.7,.22,1) both;
+}
+.rocket{
+  position:absolute;
+  left:50%;
+  bottom:11px;
+  width:28px;
+  height:54px;
+  transform:translateX(-50%);
+  filter:drop-shadow(0 5px 6px rgba(0,0,0,.4));
+}
+.rocket-nose{
+  position:absolute;
+  z-index:3;
+  left:7px;
+  top:0;
+  width:14px;
+  height:18px;
+  border-radius:50% 50% 20% 20%;
+  background:linear-gradient(135deg,#FFF8EA 10%,#F4C55B 55%,#C94170 100%);
+}
+.rocket-body{
+  position:absolute;
+  z-index:2;
+  left:4px;
+  top:14px;
+  width:20px;
+  height:32px;
+  border:2px solid rgba(255,248,234,.9);
+  border-radius:48% 48% 35% 35%;
+  background:linear-gradient(90deg,#9FC7E8 0,#FFF8EA 48%,#B8D9F2 100%);
+  box-sizing:border-box;
+}
+.rocket-window{
+  position:absolute;
+  left:5px;
+  top:7px;
+  width:7px;
+  height:7px;
+  border:1px solid #FFF8EA;
+  border-radius:50%;
+  background:#3072b8;
+  box-shadow:0 0 6px rgba(159,199,232,.8);
+}
+.rocket-fin{
+  position:absolute;
+  z-index:1;
+  top:35px;
+  width:10px;
+  height:16px;
+  background:#C94170;
+}
+.rocket-fin-left{
+  left:-2px;
+  border-radius:8px 2px 2px 8px;
+  transform:rotate(-28deg);
+}
+.rocket-fin-right{
+  right:-2px;
+  border-radius:2px 8px 8px 2px;
+  transform:rotate(28deg);
+}
+.rocket-flame{
+  position:absolute;
+  z-index:0;
+  left:9px;
+  top:43px;
+  width:10px;
+  height:22px;
+  border-radius:50% 50% 70% 70%;
+  background:linear-gradient(180deg,#FFF8EA 0,#F4C55B 35%,#FF8A7A 68%,transparent 100%);
+  filter:drop-shadow(0 4px 5px #FF8A7A);
+  transform-origin:top;
+  animation:flame-flicker 180ms ease-in-out infinite alternate;
+  opacity:.25;
+}
+#launch-rocket.launching .rocket-flame{
+  height:34px;
+  opacity:1;
 }
 .new-year-pending #letter-title{opacity:0;transform:translateY(8px)}
 #letter-title.pending-year{opacity:0;transform:translateY(8px)}
@@ -150,6 +228,14 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
   0%{transform:translateY(0) rotate(-18deg)}
   18%{transform:translateY(-8vh) rotate(-12deg)}
   100%{transform:translateY(-72vh) rotate(8deg)}
+}
+@keyframes rocket-wait{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+@keyframes flame-flicker{
+  from{transform:scaleY(.72) scaleX(.9)}
+  to{transform:scaleY(1.12) scaleX(1.08)}
 }
 @keyframes year-greeting-reveal{
   0%{opacity:0;transform:translateY(18px) scale(.92)}

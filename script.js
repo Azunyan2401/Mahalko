@@ -219,6 +219,7 @@ function resetFireworksSequence(){
   setFireworksButton.textContent='Set fireworks';
   launchRocketButton.hidden=true;
   launchRocketButton.classList.remove('launching');
+  launchRocketButton.disabled=false;
   yearElement.textContent='2026';
   yearElement.classList.remove('changing');
   letterTitle.classList.remove('revealed');
@@ -256,9 +257,20 @@ setFireworksButton.addEventListener('click',()=>{
 launchRocketButton.addEventListener('click',()=>{
   if(launchRocketButton.classList.contains('launching'))return;
   launchRocketButton.classList.add('launching');
+  launchRocketButton.disabled=true;
   launchRocketButton.setAttribute('aria-label','Rocket launched');
-  firework(c.width*.5,c.height*.26);
-  rocketLaunchTimer=setTimeout(celebrateNewYear,calm.matches?0:1500);
+  if(calm.matches){
+    explode({x:c.width*.5,y:c.height*.28,color:'#FFF8EA'});
+  }else{
+    rocketLaunchTimer=setTimeout(()=>{
+      const explosionPoint={x:c.width*.5,y:c.height*.28,color:'#FFF8EA'};
+      explode(explosionPoint);
+      explode({x:c.width*.42,y:c.height*.34,color:'#FF9EC4'});
+      explode({x:c.width*.58,y:c.height*.34,color:'#F4C55B'});
+      lilyBurst(c.width*.5,c.height*.28);
+    },1250);
+  }
+  rocketLaunchTimer=setTimeout(celebrateNewYear,calm.matches?0:1700);
 });
 function showBookPage(nextIndex,direction){
   if(changingPage||nextIndex<0||nextIndex>=bookPages.length||nextIndex===currentPage)return;
