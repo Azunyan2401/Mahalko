@@ -114,6 +114,49 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 }
 @keyframes card-reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.fireworks-setup{display:flex;align-items:center;justify-content:center;gap:10px}
+.fireworks-setup button{margin:0}
+#launch-rocket{
+  position:fixed;
+  z-index:7;
+  left:50%;
+  bottom:24px;
+  width:58px;
+  height:58px;
+  padding:0;
+  margin:0;
+  border:1px solid rgba(255,248,234,.5);
+  border-radius:50%;
+  background:rgba(10,18,38,.92);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  font-size:2rem;
+  line-height:58px;
+  transform:translateX(-50%);
+  pointer-events:auto;
+  cursor:pointer;
+}
+#launch-rocket.launching{
+  animation:rocket-launch 1500ms cubic-bezier(.16,.7,.22,1) both;
+}
+.new-year-pending #letter-title{opacity:0;transform:translateY(8px)}
+#letter-title.pending-year{opacity:0;transform:translateY(8px)}
+#letter-title.revealed{animation:year-greeting-reveal 900ms cubic-bezier(.22,.75,.25,1) both}
+.new-year-pending .year{filter:brightness(.78)}
+.year.changing{animation:year-change 900ms cubic-bezier(.22,.75,.25,1) both}
+@keyframes rocket-launch{
+  0%{transform:translateX(-50%) translateY(0) rotate(-18deg)}
+  18%{transform:translateX(-50%) translateY(-8vh) rotate(-12deg)}
+  100%{transform:translateX(-50%) translateY(-72vh) rotate(8deg)}
+}
+@keyframes year-greeting-reveal{
+  0%{opacity:0;transform:translateY(18px) scale(.92)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes year-change{
+  0%{opacity:.15;transform:scale(.78) rotate(-3deg);filter:brightness(.5)}
+  55%{opacity:1;transform:scale(1.12) rotate(2deg);filter:brightness(1.35)}
+  100%{opacity:1;transform:scale(1) rotate(0);filter:brightness(1)}
+}
 .book{position:relative;width:min(92vw,760px);height:min(55vh,540px);min-height:360px;margin:0 auto;perspective:1800px;transform-style:preserve-3d}
 .book::before{content:"";position:absolute;z-index:6;inset:0 0 50px;pointer-events:none;border-radius:4px 14px 14px 4px;box-shadow:inset 16px 0 22px rgba(0,0,0,.12),inset -3px 0 5px rgba(255,248,234,.03)}
 .book-page{position:absolute;inset:0 0 50px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:clamp(28px,6vw,64px);overflow:hidden;border:1px solid rgba(255,248,234,.22);border-radius:4px 14px 14px 4px;background:linear-gradient(90deg,#071027 0,#0b1735 5%,#10224b 100%);color:var(--ink);box-shadow:-10px 16px 35px rgba(0,0,0,.35),inset 18px 0 28px rgba(0,0,0,.16);opacity:0;transform-origin:left center;transform:rotateY(12deg) translateX(18px);pointer-events:none;backface-visibility:hidden;transform-style:preserve-3d}
@@ -135,6 +178,14 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 @media (prefers-reduced-motion:reduce){
 }
 @media (prefers-reduced-motion:reduce){.book-page.active,.book-page.turning-next,.book-page.turning-prev{animation:none!important}}
+#launch-rocket.launching{animation-duration:1500ms}
+@media (prefers-reduced-motion:reduce){
+  #launch-rocket.launching,
+  #letter-title.revealed,
+  .year.changing{animation:none!important}
+  #letter-title.revealed{opacity:1;transform:none}
+  #launch-rocket{transition:none}
+}
 h1{font-size:clamp(1.6rem,6vw,2.6rem)}
 .year{font-size:clamp(5rem,24vw,9rem)}
 main{justify-content:center}

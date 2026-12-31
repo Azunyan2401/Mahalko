@@ -156,6 +156,9 @@ function setOpen(open){
   clearInterval(timer);
   scrollTo(0,0);
   if(!open){flowers=[];sparks=[];rockets=[]}
+  document.body.classList.toggle('new-year-pending',open);
+  document.body.classList.remove('new-year-celebrated');
+  resetFireworksSequence();
   startScene(!open);
   if(!open){
     coverOpenButton.disabled=false;
@@ -200,6 +203,62 @@ const previousPageButton=document.querySelector('#previous-page');
 const nextPageButton=document.querySelector('#next-page');
 const pageStatus=document.querySelector('#page-status');
 let currentPage=0,changingPage=false;
+const fireworksSetup=document.querySelector('#fireworks-setup');
+const setFireworksButton=document.querySelector('#set-fireworks');
+const launchRocketButton=document.querySelector('#launch-rocket');
+const yearElement=document.querySelector('.year');
+const letterTitle=document.querySelector('#letter-title');
+let rocketLaunchTimer;
+function resetFireworksSequence(){
+  clearTimeout(rocketLaunchTimer);
+  if(!document.body.classList.contains('open'))document.body.classList.remove('new-year-pending','new-year-celebrated');
+  fireworksSetup.hidden=true;
+  setFireworksButton.hidden=false;
+  setFireworksButton.disabled=false;
+  setFireworksButton.textContent='Set fireworks';
+  launchRocketButton.hidden=true;
+  launchRocketButton.classList.remove('launching');
+  yearElement.textContent='2026';
+  yearElement.classList.remove('changing');
+  letterTitle.classList.remove('revealed');
+  letterTitle.classList.add('pending-year');
+}
+function updateFireworksSetup(){
+  fireworksSetup.hidden=currentPage!==bookPages.length-1;
+}
+function celebrateNewYear(){
+  document.body.classList.remove('new-year-pending');
+  document.body.classList.add('new-year-celebrated');
+  yearElement.classList.add('changing');
+  yearElement.textContent='2027';
+  letterTitle.classList.remove('pending-year');
+  letterTitle.classList.add('revealed');
+  launchRocketButton.hidden=true;
+  setFireworksButton.hidden=true;
+  const points=[
+    [c.width*.18,c.height*.28],
+    [c.width*.82,c.height*.22],
+    [c.width*.50,c.height*.34]
+  ];
+  points.forEach(([px,py],index)=>{
+    setTimeout(()=>firework(px,py),calm.matches?0:index*180);
+  });
+  setTimeout(()=>lilyBurst(c.width*.5,c.height*.38),calm.matches?0:420);
+}
+setFireworksButton.addEventListener('click',()=>{
+  setFireworksButton.textContent='Rocket ready';
+  setFireworksButton.disabled=true;
+  launchRocketButton.hidden=false;
+  launchRocketButton.classList.remove('launching');
+  launchRocketButton.setAttribute('aria-label','Launch the ready rocket');
+});
+launchRocketButton.addEventListener('click',()=>{
+  if(launchRocketButton.classList.contains('launching'))return;
+  launchRocketButton.classList.add('launching');
+  launchRocketButton.setAttribute('aria-label','Rocket launched');
+  firework(c.width*.5,c.height*.26);
+  rocketLaunchTimer=setTimeout(celebrateNewYear,calm.matches?0:1500);
+});
 function showBookPage(nextIndex,direction){
   if(changingPage||nextIndex<0||nextIndex>=bookPages.length||nextIndex===currentPage)return;
   changingPage=true;
@@ -223,6 +282,7 @@ function showBookPage(nextIndex,direction){
     previousPageButton.disabled=currentPage===0;
     nextPageButton.disabled=currentPage===bookPages.length-1;
     pageStatus.textContent=`Page ${currentPage+1} of ${bookPages.length}`;
+    updateFireworksSetup();
   },calm.matches?0:850);
 }
 previousPageButton.addEventListener('click',()=>showBookPage(currentPage-1,'prev'));

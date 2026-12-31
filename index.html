@@ -22,8 +22,8 @@
 <canvas aria-hidden="true"></canvas>
 <button type="button" id="music-toggle" aria-pressed="false">Play music</button>
 <main id="letter" inert>
-<h1 id="letter-title">Happy New Year, Mahal! ❤️</h1>
-<div class="year">2027</div>
+<h1 id="letter-title" class="pending-year">Happy New Year, Mahal ko! ❤️</h1>
+<div class="year" data-year="2026">2026</div>
 <div class="book" aria-label="New Year letter">
 <div class="book-page active" data-page="0" aria-hidden="false">
 <span class="page-number">1</span>
@@ -48,6 +48,10 @@
 </div>
 <div class="actions">
 <button type="button" id="close">Close card</button>
+<div class="fireworks-setup" id="fireworks-setup" hidden>
+<button type="button" id="set-fireworks">Set fireworks</button>
+<button type="button" id="launch-rocket" aria-label="Launch the rocket" hidden>🚀</button>
+</div>
 </div>
 <iframe id="music-player" title="Soft by LANY on YouTube" src="https://www.youtube-nocookie.com/embed/hpFvN4uwIPc?enablejsapi=1&amp;controls=1&amp;playsinline=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </main>
