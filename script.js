@@ -159,6 +159,7 @@ function setOpen(open){
   document.body.classList.toggle('new-year-pending',open);
   document.body.classList.remove('new-year-celebrated');
   resetFireworksSequence();
+  if(open)updateFireworksSetup();
   startScene(!open);
   if(!open){
     coverOpenButton.disabled=false;

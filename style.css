@@ -120,10 +120,10 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 #set-fireworks[hidden]{display:none!important}
 .fireworks-setup button{margin:0}
 #launch-rocket{
-  position:fixed;
+  position:relative;
   z-index:7;
-  left:50%;
-  bottom:24px;
+  left:auto;
+  bottom:auto;
   width:58px;
   height:58px;
   padding:0;
@@ -134,7 +134,7 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
   box-shadow:0 8px 24px rgba(0,0,0,.45);
   font-size:2rem;
   line-height:58px;
-  transform:translateX(-50%);
+  transform:none;
   pointer-events:auto;
   cursor:pointer;
 }
@@ -147,9 +147,9 @@ button{pointer-events:auto;font:700 1rem 'Space Grotesk',sans-serif;background:v
 .new-year-pending .year{filter:brightness(.78)}
 .year.changing{animation:year-change 900ms cubic-bezier(.22,.75,.25,1) both}
 @keyframes rocket-launch{
-  0%{transform:translateX(-50%) translateY(0) rotate(-18deg)}
-  18%{transform:translateX(-50%) translateY(-8vh) rotate(-12deg)}
-  100%{transform:translateX(-50%) translateY(-72vh) rotate(8deg)}
+  0%{transform:translateY(0) rotate(-18deg)}
+  18%{transform:translateY(-8vh) rotate(-12deg)}
+  100%{transform:translateY(-72vh) rotate(8deg)}
 }
 @keyframes year-greeting-reveal{
   0%{opacity:0;transform:translateY(18px) scale(.92)}
